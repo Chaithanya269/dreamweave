@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Showcase — DreamWeave</title>
+<meta name="description" content="A gallery of reconstructed memories, each rendered as an explorable 3D environment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,380;0,9..144,460;0,9..144,500;0,9..144,600;1,9..144,380&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/chrome.css" />
+<link rel="stylesheet" href="../assets/css/inner-pages.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="scroll-thread"></div>
+
+<header class="nav scrolled">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-mark">
+      <span class="nav-mark-glyph">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M14 1 L26 14 L14 27 L2 14 Z" stroke="url(#g1)" stroke-width="1.4"/><path d="M14 7 L20 14 L14 21 L8 14 Z" stroke="url(#g1)" stroke-width="1.4"/><defs><linearGradient id="g1" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffc27a"/></linearGradient></defs></svg>
+      </span>
+      DreamWeave
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="technology.html" class="nav-link">Technology</a>
+      <a href="showcase.html" class="nav-link is-active">Showcase</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="about.html" class="nav-link">About</a>
+    </nav>
+    <a href="pricing.html" class="nav-cta">Request access</a>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span></button>
+  </div>
+</header>
+
+<main class="page-content">
+
+  <section class="page-hero container">
+    <p class="page-hero-kicker">Gallery</p>
+    <h1>Six reconstructions, six emotional registers.</h1>
+    <p>Each tile holds a live, independently rendered 3D scene. Hover to let it drift, or open one to explore the full environment.</p>
+  </section>
+
+  <section class="gallery container">
+    <div class="gallery-filter" data-reveal>
+      <button class="is-active" data-filter="all">All</button>
+      <button data-filter="warm">Warm</button>
+      <button data-filter="motion">Motion</button>
+      <button data-filter="still">Stillness</button>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" data-tag="warm" data-reveal data-tile data-hex="ff8a4c">
+        <canvas></canvas>
+        <div class="gallery-item-meta"><span>Warm</span><strong>Grandmother's kitchen, 1994</strong></div>
+      </div>
+      <div class="gallery-item" data-tag="motion" data-reveal data-tile data-hex="ff5d6c">
+        <canvas></canvas>
+        <div class="gallery-item-meta"><span>Motion</span><strong>The platform, last train</strong></div>
+      </div>
+      <div class="gallery-item" data-tag="still" data-reveal data-tile data-hex="5b6fc7">
+        <canvas></canvas>
+        <div class="gallery-item-meta"><span>Stillness</span><strong>Office, the last day</strong></div>
+      </div>
+      <div class="gallery-item" data-tag="warm" data-reveal data-tile data-hex="ffc27a">
+        <canvas></canvas>
+        <div class="gallery-item-meta"><span>Warm</span><strong>Porch, before the storm</strong></div>
+      </div>
+      <div class="gallery-item" data-tag="motion" data-reveal data-tile data-hex="ff7a4c">
+        <canvas></canvas>
+        <div class="gallery-item-meta"><span>Motion</span><strong>First bicycle, the hill</strong></div>
+      </div>
+      <div class="gallery-item" data-tag="still" data-reveal data-tile data-hex="6f7fd9">
+        <canvas></canvas>
+        <div class="gallery-item-meta"><span>Stillness</span><strong>Hospital waiting room</strong></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-mark">DreamWeave</a>
+        <p>A conceptual platform for reconstructing personal memory as navigable 3D environments.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="technology.html">Technology</a>
+        <a href="showcase.html">Showcase</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="about.html#values">Values</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">GitHub</a>
+        <a href="#">Twitter / X</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DreamWeave. Concept project for frontend portfolio use.</span>
+      <span>Built with HTML, CSS, JS &amp; Three.js</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../assets/js/gallery.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/transitions.js"></script>
+</body>
+</html>

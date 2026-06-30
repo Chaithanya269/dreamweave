@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — DreamWeave</title>
+<meta name="description" content="Why DreamWeave exists, and the principles behind reconstructing memory as 3D environments." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,380;0,9..144,460;0,9..144,500;0,9..144,600;1,9..144,380&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/chrome.css" />
+<link rel="stylesheet" href="../assets/css/inner-pages.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="scroll-thread"></div>
+
+<header class="nav scrolled">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-mark">
+      <span class="nav-mark-glyph">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M14 1 L26 14 L14 27 L2 14 Z" stroke="url(#g1)" stroke-width="1.4"/><path d="M14 7 L20 14 L14 21 L8 14 Z" stroke="url(#g1)" stroke-width="1.4"/><defs><linearGradient id="g1" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffc27a"/></linearGradient></defs></svg>
+      </span>
+      DreamWeave
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="technology.html" class="nav-link">Technology</a>
+      <a href="showcase.html" class="nav-link">Showcase</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="about.html" class="nav-link is-active">About</a>
+    </nav>
+    <a href="pricing.html" class="nav-cta">Request access</a>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span></button>
+  </div>
+</header>
+
+<main class="page-content">
+
+  <section class="page-hero container">
+    <div data-page-scene="cloud" aria-hidden="true"></div>
+    <span class="page-scene-label">Form: Memory Cloud</span>
+    <div class="page-hero-inner">
+    <p class="page-hero-kicker">About</p>
+    <h1>We think memory deserves better than a photo album.</h1>
+    </div>
+  </section>
+
+  <section class="about-lead container">
+    <p>A photo freezes one angle. A memory is something you can stand inside, turn around in, and notice details you hadn't thought about in years.</p>
+    <p>DreamWeave started as a question: if you described a remembered place carefully enough, could a system build something close enough to walk through? This site documents that idea as a concept product — the technology pages describe a plausible pipeline, the showcase imagines what the output could look like, and the pricing reflects how such a product might eventually be packaged.</p>
+  </section>
+
+  <section class="values-grid container" id="values">
+    <div class="value-cell" data-reveal>
+      <strong>Feeling over accuracy</strong>
+      <p>A reconstruction succeeds when it feels right, not when it's geometrically precise.</p>
+    </div>
+    <div class="value-cell" data-reveal>
+      <strong>Private by default</strong>
+      <p>A memory is not data until you decide to share it. Nothing leaves your account unprompted.</p>
+    </div>
+    <div class="value-cell" data-reveal>
+      <strong>Editable, not fixed</strong>
+      <p>First reconstructions are drafts. Correction is part of the process, not a failure of it.</p>
+    </div>
+    <div class="value-cell" data-reveal>
+      <strong>Built for revisiting</strong>
+      <p>The goal isn't a single render — it's a place you'd actually want to return to.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-mark">DreamWeave</a>
+        <p>A conceptual platform for reconstructing personal memory as navigable 3D environments.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="technology.html">Technology</a>
+        <a href="showcase.html">Showcase</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="about.html#values">Values</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">GitHub</a>
+        <a href="#">Twitter / X</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DreamWeave. Concept project for frontend portfolio use.</span>
+      <span>Built with HTML, CSS, JS &amp; Three.js</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../assets/js/page-scene.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/transitions.js"></script>
+</body>
+</html>

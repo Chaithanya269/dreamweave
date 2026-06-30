@@ -1,0 +1,160 @@
+/* ===========================================================
+   DESIGN TOKENS — DreamWeave v2
+   Palette: deep indigo/obsidian base, molten copper signature
+   =========================================================== */
+:root {
+  /* base */
+  --void: #050609;
+  --bg-1: #0a0e1a;
+  --bg-2: #0e1326;
+  --bg-3: #131a33;
+
+  /* signature warm accent — "memory ember" */
+  --ember-1: #ff8a4c;
+  --ember-2: #ffc27a;
+  --ember-3: #ff5d6c;
+
+  /* cool counter-accent, used sparingly for depth/contrast only */
+  --deep-1: #3a4a8f;
+  --deep-2: #5b6fc7;
+
+  /* text */
+  --ink-0: #f7f3ec;
+  --ink-1: #cdd0dd;
+  --ink-2: #8b8fa3;
+  --ink-3: #565a73;
+
+  /* glass + structure */
+  --panel: rgba(247, 243, 236, 0.045);
+  --panel-strong: rgba(247, 243, 236, 0.08);
+  --hairline: rgba(247, 243, 236, 0.1);
+  --hairline-strong: rgba(247, 243, 236, 0.18);
+
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-1);
+  color: var(--ink-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+.container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+::selection {
+  background: var(--ember-1);
+  color: var(--void);
+}
+
+/* film-grain texture, subtle, sits over everything */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* vignette */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(2, 3, 8, 0.55) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--ember-1), var(--ember-3));
+  border-radius: 10px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===========================================================
+   PAGE TRANSITION — "the shard swallows the screen"
+   A diamond/shard shape grows from a single point to cover the
+   viewport on exit, then contracts away from full coverage on
+   entry. Pure CSS/SVG, no extra geometry libraries needed.
+   =========================================================== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+  background: transparent;
+}
+.page-transition.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+.pt-shard {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pt-shard polygon {
+  fill: var(--void);
+  transition: points 0.62s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.page-transition.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 138, 76, 0.08), transparent 60%);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition { display: none; }
+}

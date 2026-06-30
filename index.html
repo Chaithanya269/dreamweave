@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DreamWeave — Turn memory into a place you can walk through</title>
+<meta name="description" content="DreamWeave converts personal memory into navigable, emotionally-tuned 3D environments. Explore the technology, see the gallery, and find a plan." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,380;0,9..144,460;0,9..144,500;0,9..144,600;1,9..144,380&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/tokens.css" />
+<link rel="stylesheet" href="assets/css/chrome.css" />
+<link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="scroll-thread"></div>
+<div id="scene-canvas" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-mark">
+      <span class="nav-mark-glyph">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M14 1 L26 14 L14 27 L2 14 Z" stroke="url(#g1)" stroke-width="1.4"/><path d="M14 7 L20 14 L14 21 L8 14 Z" stroke="url(#g1)" stroke-width="1.4"/><defs><linearGradient id="g1" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffc27a"/></linearGradient></defs></svg>
+      </span>
+      DreamWeave
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" class="nav-link is-active">Home</a>
+      <a href="pages/technology.html" class="nav-link">Technology</a>
+      <a href="pages/showcase.html" class="nav-link">Showcase</a>
+      <a href="pages/pricing.html" class="nav-link">Pricing</a>
+      <a href="pages/about.html" class="nav-link">About</a>
+    </nav>
+    <a href="pages/pricing.html" class="nav-cta">Request access</a>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span></button>
+  </div>
+</header>
+
+<main class="page-content">
+
+  <!-- ACT 0 — HERO -->
+  <section class="hero" data-act>
+    <div class="container">
+      <div class="hero-text">
+      <p class="hero-kicker">Memory-to-world synthesis</p>
+      <h1>Your memory, <em>rebuilt</em><br />as a place you can walk.</h1>
+      <p class="hero-sub">
+        DreamWeave reconstructs a single remembered moment — a room, a street, a feeling — into a navigable
+        3D environment tuned to the emotion attached to it. Describe it once. Walk through it forever.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/showcase.html" class="btn btn-solid">Explore the gallery</a>
+        <a href="pages/technology.html" class="btn btn-ghost">How it's built</a>
+      </div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue">
+      <span>Scroll</span>
+      <span class="line"></span>
+    </div>
+  </section>
+
+  <!-- stat strip -->
+  <section class="stat-strip" data-reveal>
+    <div class="stat">
+      <span class="stat-num"><span data-count="40" data-suffix="ms">0</span></span>
+      <span class="stat-label">Average reconstruction latency, simple scenes</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num"><span data-count="12">0</span></span>
+      <span class="stat-label">Emotional tone channels mapped per memory</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num"><span data-count="6">0</span>K</span>
+      <span class="stat-label">Reference environments in the synthesis library</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num"><span data-count="98" data-suffix="%">0</span></span>
+      <span class="stat-label">Users who recognized the rebuilt scene as "right"</span>
+    </div>
+  </section>
+
+  <!-- ACT 1 — describe -->
+  <section class="act" data-act>
+    <div class="container act-grid">
+      <div class="act-copy" data-reveal>
+        <span class="act-index">01 — Input</span>
+        <h2>Start with words, not a sketch.</h2>
+        <p>
+          You describe what you remember in plain language — what the light looked like, where the furniture
+          sat, who was in the doorway. No upload, no reference photo required. DreamWeave separates structural
+          detail from emotional detail and scores each independently.
+        </p>
+        <ul class="fact-list">
+          <li><span class="tick"></span>Voice or text input, parsed for spatial and emotional cues</li>
+          <li><span class="tick"></span>Ambiguity is flagged, not guessed — you confirm the gaps</li>
+          <li><span class="tick"></span>Works from fragments: "a kitchen, yellow light, summer" is enough to start</li>
+        </ul>
+      </div>
+      <div class="act-spacer"></div>
+    </div>
+  </section>
+
+  <!-- ACT 2 — synthesize -->
+  <section class="act" data-act>
+    <div class="container act-grid flip">
+      <div class="act-copy" data-reveal>
+        <span class="act-index">02 — Synthesis</span>
+        <h2>The room argues with itself until it agrees.</h2>
+        <p>
+          Structural geometry, material, and lighting proposals are generated in parallel by separate model
+          passes, then reconciled against your emotional scoring — a process we call adversarial agreement.
+          The result favors how the memory felt over photographic accuracy.
+        </p>
+        <ul class="fact-list">
+          <li><span class="tick"></span>Multiple geometry candidates scored against your corrections</li>
+          <li><span class="tick"></span>Lighting solved last, since mood lives mostly in light and shadow</li>
+          <li><span class="tick"></span>Iteration is instant — nudge any element and the scene re-settles</li>
+        </ul>
+      </div>
+      <div class="act-spacer"></div>
+    </div>
+  </section>
+
+  <!-- ACT 3 — explore -->
+  <section class="act" data-act>
+    <div class="container act-grid">
+      <div class="act-copy" data-reveal>
+        <span class="act-index">03 — Exploration</span>
+        <h2>Walk through it. Change what you see.</h2>
+        <p>
+          Once built, a memory becomes a small explorable world — you move through it at your own pace, and
+          can reshape elements that don't match what you recall. Environments are stored privately and can be
+          revisited, edited, or shared with a single link.
+        </p>
+        <ul class="fact-list">
+          <li><span class="tick"></span>Runs in-browser, no headset required, VR-ready when you want it</li>
+          <li><span class="tick"></span>Every environment is private by default</li>
+          <li><span class="tick"></span>Edits are versioned, so the original reconstruction is never lost</li>
+        </ul>
+      </div>
+      <div class="act-spacer"></div>
+    </div>
+  </section>
+
+  <!-- showcase preview -->
+  <section class="showcase" id="showcase">
+    <div class="container">
+      <div class="showcase-head" data-reveal>
+        <h2>Three reconstructions, three different emotional registers.</h2>
+        <p>A glimpse at how the same engine handles warmth, motion, and stillness differently.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card" data-reveal>
+          <svg class="card-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+          <h3>Grandmother's kitchen, 1994</h3>
+          <p>Warm-channel dominant. Reconstructed from a single sentence about the smell of bread and a yellow clock.</p>
+        </article>
+        <article class="card" data-reveal>
+          <svg class="card-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 17l5-5 4 4 9-9"/></svg>
+          <h3>The platform, last train</h3>
+          <p>Motion-channel dominant. Built around a recurring dream rather than a literal memory.</p>
+        </article>
+        <article class="card" data-reveal>
+          <svg class="card-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          <h3>Office, the last day</h3>
+          <p>Stillness-channel dominant. Minimal geometry, almost all of the work done by light.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" data-reveal>
+    <div class="container">
+      <h2>One memory, described once, is all it takes to start.</h2>
+      <a href="pages/pricing.html" class="btn btn-solid">See plans &amp; request access</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-mark">DreamWeave</a>
+        <p>A conceptual platform for reconstructing personal memory as navigable 3D environments.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="pages/technology.html">Technology</a>
+        <a href="pages/showcase.html">Showcase</a>
+        <a href="pages/pricing.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="pages/about.html">About</a>
+        <a href="pages/about.html#values">Values</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">GitHub</a>
+        <a href="#">Twitter / X</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DreamWeave. Concept project for frontend portfolio use.</span>
+      <span>Built with HTML, CSS, JS &amp; Three.js</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/js/scene.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/transitions.js"></script>
+</body>
+</html>

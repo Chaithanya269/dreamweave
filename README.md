@@ -1,5 +1,9 @@
 # DreamWeave — v2
 
+
+**Live demo:** https://chaithanya269.github.io/dreamweave/
+
+
 A 5-page, real-WebGL landing site for a fictional product (DreamWeave: an AI that
 reconstructs personal memory as a navigable 3D environment). Built with plain
 HTML/CSS/JS plus Three.js for genuine 3D — not CSS-fake-3D — and a single
